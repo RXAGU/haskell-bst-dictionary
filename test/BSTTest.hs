@@ -54,40 +54,61 @@ test_insertDuplicateOverwrites = TestCase $ assertEqual
 -- CYCLE 3: Lookup
 
 
--- RED: lookup on empty tree returns Nothing
 test_lookupEmpty :: Test
 test_lookupEmpty = TestCase $ assertEqual
     "Lookup on empty tree returns Nothing"
     Nothing
     (lookupBST 5 (Empty :: BST Int String))
 
--- RED: lookup finds existing key
 test_lookupFound :: Test
 test_lookupFound = TestCase $ assertEqual
     "Lookup finds existing key"
     (Just "Reuben")
     (lookupBST 5 (Node 5 "Reuben" Empty Empty))
 
--- RED: lookup returns Nothing for missing key
 test_lookupNotFound :: Test
 test_lookupNotFound = TestCase $ assertEqual
     "Lookup missing key returns Nothing"
     Nothing
     (lookupBST 99 (Node 5 "Reuben" Empty Empty))
 
--- RED: lookup finds key in left subtree
 test_lookupLeftSubtree :: Test
 test_lookupLeftSubtree = TestCase $ assertEqual
     "Lookup finds key in left subtree"
     (Just "Dorcan")
     (lookupBST 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty))
 
--- RED: lookup finds key in right subtree
 test_lookupRightSubtree :: Test
 test_lookupRightSubtree = TestCase $ assertEqual
     "Lookup finds key in right subtree"
     (Just "Jonah")
     (lookupBST 7 (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty)))
+
+
+
+-- CYCLE 4: Display Entries
+
+
+-- RED: display empty tree returns empty string
+test_displayEmpty :: Test
+test_displayEmpty = TestCase $ assertEqual
+    "Display empty tree returns empty string"
+    ""
+    (displayEntries (Empty :: BST Int String))
+
+-- RED: display single node
+test_displaySingleNode :: Test
+test_displaySingleNode = TestCase $ assertEqual
+    "Display single node"
+    "5 Reuben\n"
+    (displayEntries (Node 5 "Reuben" Empty Empty))
+
+-- RED: display shows entries in key order
+test_displayInOrder :: Test
+test_displayInOrder = TestCase $ assertEqual
+    "Display shows entries in key order"
+    "3 Dorcan\n5 Reuben\n7 Jonah\n"
+    (displayEntries (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
 
 
 
@@ -106,6 +127,9 @@ allTests = TestList
     , TestLabel "Lookup Not Found"      test_lookupNotFound
     , TestLabel "Lookup Left Subtree"   test_lookupLeftSubtree
     , TestLabel "Lookup Right Subtree"  test_lookupRightSubtree
+    , TestLabel "Display Empty"         test_displayEmpty
+    , TestLabel "Display Single Node"   test_displaySingleNode
+    , TestLabel "Display In Order"      test_displayInOrder
     ]
 
 
