@@ -14,7 +14,6 @@ runTestForOutputText theTest = do
 -- CYCLE 1: Empty Tree
 
 
--- RED: Test that an empty BST is represented as Empty
 test_emptyTree :: Test
 test_emptyTree = TestCase $ assertEqual
     "Empty tree should be Empty"
@@ -26,33 +25,69 @@ test_emptyTree = TestCase $ assertEqual
 -- CYCLE 2: Insert
 
 
--- RED: inserting into empty tree creates a single node
 test_insertIntoEmpty :: Test
 test_insertIntoEmpty = TestCase $ assertEqual
     "Insert into empty tree"
     (Node 5 "Reuben" Empty Empty)
     (insert 5 "Reuben" Empty)
 
--- RED: inserting smaller key goes left
 test_insertSmallerGoesLeft :: Test
 test_insertSmallerGoesLeft = TestCase $ assertEqual
     "Smaller key goes left"
     (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty)
     (insert 3 "Dorcan" (Node 5 "Reuben" Empty Empty))
 
--- RED: inserting larger key goes right
 test_insertLargerGoesRight :: Test
 test_insertLargerGoesRight = TestCase $ assertEqual
     "Larger key goes right"
     (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty))
     (insert 7 "Jonah" (Node 5 "Reuben" Empty Empty))
 
--- RED: inserting duplicate key overwrites value
 test_insertDuplicateOverwrites :: Test
 test_insertDuplicateOverwrites = TestCase $ assertEqual
     "Duplicate key overwrites value"
     (Node 5 "Updated" Empty Empty)
     (insert 5 "Updated" (Node 5 "Reuben" Empty Empty))
+
+
+
+-- CYCLE 3: Lookup
+
+
+-- RED: lookup on empty tree returns Nothing
+test_lookupEmpty :: Test
+test_lookupEmpty = TestCase $ assertEqual
+    "Lookup on empty tree returns Nothing"
+    Nothing
+    (lookupBST 5 (Empty :: BST Int String))
+
+-- RED: lookup finds existing key
+test_lookupFound :: Test
+test_lookupFound = TestCase $ assertEqual
+    "Lookup finds existing key"
+    (Just "Reuben")
+    (lookupBST 5 (Node 5 "Reuben" Empty Empty))
+
+-- RED: lookup returns Nothing for missing key
+test_lookupNotFound :: Test
+test_lookupNotFound = TestCase $ assertEqual
+    "Lookup missing key returns Nothing"
+    Nothing
+    (lookupBST 99 (Node 5 "Reuben" Empty Empty))
+
+-- RED: lookup finds key in left subtree
+test_lookupLeftSubtree :: Test
+test_lookupLeftSubtree = TestCase $ assertEqual
+    "Lookup finds key in left subtree"
+    (Just "Dorcan")
+    (lookupBST 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty))
+
+-- RED: lookup finds key in right subtree
+test_lookupRightSubtree :: Test
+test_lookupRightSubtree = TestCase $ assertEqual
+    "Lookup finds key in right subtree"
+    (Just "Jonah")
+    (lookupBST 7 (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty)))
 
 
 
@@ -66,6 +101,11 @@ allTests = TestList
     , TestLabel "Insert Smaller Left"   test_insertSmallerGoesLeft
     , TestLabel "Insert Larger Right"   test_insertLargerGoesRight
     , TestLabel "Insert Duplicate"      test_insertDuplicateOverwrites
+    , TestLabel "Lookup Empty"          test_lookupEmpty
+    , TestLabel "Lookup Found"          test_lookupFound
+    , TestLabel "Lookup Not Found"      test_lookupNotFound
+    , TestLabel "Lookup Left Subtree"   test_lookupLeftSubtree
+    , TestLabel "Lookup Right Subtree"  test_lookupRightSubtree
     ]
 
 
