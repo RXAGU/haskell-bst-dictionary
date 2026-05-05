@@ -24,3 +24,16 @@ lookupBST key (Node k v left right)
     | key < k   = lookupBST key left
     | key > k   = lookupBST key right
     | otherwise = Just v
+
+
+-- Display all entries in key order (in-order traversal)
+-- Returns a String instead of printing to console and uses worker pattern from Week 12 traversals lab
+displayEntries :: (Show k, Show v) => BST k v -> String
+displayEntries tree = displayWorker tree
+
+displayWorker :: (Show k, Show v) => BST k v -> String
+displayWorker Empty = ""
+displayWorker (Node k v left right) =
+    displayWorker left ++
+    show k ++ " " ++ show v ++ "\n" ++
+    displayWorker right

@@ -100,14 +100,14 @@ test_displayEmpty = TestCase $ assertEqual
 test_displaySingleNode :: Test
 test_displaySingleNode = TestCase $ assertEqual
     "Display single node"
-    "5 Reuben\n"
+    "5 \"Reuben\"\n"
     (displayEntries (Node 5 "Reuben" Empty Empty))
 
 -- RED: display shows entries in key order
 test_displayInOrder :: Test
 test_displayInOrder = TestCase $ assertEqual
     "Display shows entries in key order"
-    "3 Dorcan\n5 Reuben\n7 Jonah\n"
+    "3 \"Dorcan\"\n5 \"Reuben\"\n7 \"Jonah\"\n"
     (displayEntries (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
 
 
