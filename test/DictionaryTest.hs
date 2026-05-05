@@ -9,9 +9,9 @@ runTestForOutputText theTest = do
     let testOutput = testOutputAccumulator ""
     return testOutput
 
--- ============================================================
+
 -- CYCLE 1: Empty Tree
--- ============================================================
+
 
 -- RED: Test that an empty BST is represented as Empty
 test_emptyTree :: Test
@@ -20,18 +20,18 @@ test_emptyTree = TestCase $ assertEqual
     (Empty :: BST Int String)
     Empty
 
--- ============================================================
+
 -- All Tests
--- ============================================================
+
 
 allTests :: Test
 allTests = TestList
     [ TestLabel "Empty Tree" test_emptyTree
     ]
 
--- ============================================================
+
 -- Main: run tests, save output to file AND print to console
--- ============================================================
+
 
 main :: IO ()
 main = do
