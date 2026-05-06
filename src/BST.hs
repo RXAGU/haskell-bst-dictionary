@@ -29,7 +29,7 @@ lookupBST key (Node k v left right)
 -- Display all entries in key order (in-order traversal)
 -- Returns a String instead of printing to console and uses worker pattern from Week 12 traversals lab
 displayEntries :: (Show k, Show v) => BST k v -> String
-displayEntries tree = displayWorker tree
+displayEntries = displayWorker
 
 displayWorker :: (Show k, Show v) => BST k v -> String
 displayWorker Empty = ""
