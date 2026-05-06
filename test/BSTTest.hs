@@ -112,35 +112,30 @@ test_displayInOrder = TestCase $ assertEqual
 -- CYCLE 5: Remove
 
 
--- RED: remove from empty tree returns empty tree
 test_removeEmpty :: Test
 test_removeEmpty = TestCase $ assertEqual
     "Remove from empty tree returns empty tree"
     (Empty :: BST Int String)
     (remove 5 Empty)
 
--- RED: remove leaf node
 test_removeLeaf :: Test
 test_removeLeaf = TestCase $ assertEqual
     "Remove leaf node"
     (Node 5 "Reuben" Empty Empty)
     (remove 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty))
 
--- RED: remove node with one child
 test_removeOneChild :: Test
 test_removeOneChild = TestCase $ assertEqual
     "Remove node with one right child"
     (Node 5 "Reuben" (Node 4 "Jonah" Empty Empty) Empty)
     (remove 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty (Node 4 "Jonah" Empty Empty)) Empty))
 
--- RED: remove node with two children
 test_removeTwoChildren :: Test
 test_removeTwoChildren = TestCase $ assertEqual
     "Remove node with two children"
     (Node 5 "Reuben" (Node 4 "Jonah" Empty Empty) Empty)
     (remove 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty (Node 4 "Jonah" Empty Empty)) Empty))
 
--- RED: remove key that does not exist
 test_removeNotFound :: Test
 test_removeNotFound = TestCase $ assertEqual
     "Remove key not in tree leaves tree unchanged"
@@ -149,29 +144,59 @@ test_removeNotFound = TestCase $ assertEqual
 
 
 
+-- CYCLE 6: Rotate Left
+
+
+-- RED: rotate left on empty tree returns empty tree
+test_rotateLeftEmpty :: Test
+test_rotateLeftEmpty = TestCase $ assertEqual
+    "Rotate left on empty tree returns empty"
+    (Empty :: BST Int String)
+    (rotateLeft Empty)
+
+-- RED: rotate left moves right child to root from Week 15 lecture templates
+
+test_rotateLeftBasic :: Test
+test_rotateLeftBasic = TestCase $ assertEqual
+    "Rotate left moves right child to root"
+    (Node 7 "Jonah" (Node 5 "Reuben" Empty Empty) Empty)
+    (rotateLeft (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty)))
+
+-- RED: rotate left preserves BST ordering
+test_rotateLeftPreservesOrder :: Test
+test_rotateLeftPreservesOrder = TestCase $ assertEqual
+    "Rotate left preserves BST ordering"
+    (Node 7 "Jonah" (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty) Empty)
+    (rotateLeft (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) (Node 7 "Jonah" Empty Empty)))
+
+
+
 -- All Tests
 
 
 allTests :: Test
 allTests = TestList
-    [ TestLabel "Empty Tree"            test_emptyTree
-    , TestLabel "Insert Into Empty"     test_insertIntoEmpty
-    , TestLabel "Insert Smaller Left"   test_insertSmallerGoesLeft
-    , TestLabel "Insert Larger Right"   test_insertLargerGoesRight
-    , TestLabel "Insert Duplicate"      test_insertDuplicateOverwrites
-    , TestLabel "Lookup Empty"          test_lookupEmpty
-    , TestLabel "Lookup Found"          test_lookupFound
-    , TestLabel "Lookup Not Found"      test_lookupNotFound
-    , TestLabel "Lookup Left Subtree"   test_lookupLeftSubtree
-    , TestLabel "Lookup Right Subtree"  test_lookupRightSubtree
-    , TestLabel "Display Empty"         test_displayEmpty
-    , TestLabel "Display Single Node"   test_displaySingleNode
-    , TestLabel "Display In Order"      test_displayInOrder
-    , TestLabel "Remove Empty"          test_removeEmpty
-    , TestLabel "Remove Leaf"           test_removeLeaf
-    , TestLabel "Remove One Child"      test_removeOneChild
-    , TestLabel "Remove Two Children"   test_removeTwoChildren
-    , TestLabel "Remove Not Found"      test_removeNotFound
+    [ TestLabel "Empty Tree"              test_emptyTree
+    , TestLabel "Insert Into Empty"       test_insertIntoEmpty
+    , TestLabel "Insert Smaller Left"     test_insertSmallerGoesLeft
+    , TestLabel "Insert Larger Right"     test_insertLargerGoesRight
+    , TestLabel "Insert Duplicate"        test_insertDuplicateOverwrites
+    , TestLabel "Lookup Empty"            test_lookupEmpty
+    , TestLabel "Lookup Found"            test_lookupFound
+    , TestLabel "Lookup Not Found"        test_lookupNotFound
+    , TestLabel "Lookup Left Subtree"     test_lookupLeftSubtree
+    , TestLabel "Lookup Right Subtree"    test_lookupRightSubtree
+    , TestLabel "Display Empty"           test_displayEmpty
+    , TestLabel "Display Single Node"     test_displaySingleNode
+    , TestLabel "Display In Order"        test_displayInOrder
+    , TestLabel "Remove Empty"            test_removeEmpty
+    , TestLabel "Remove Leaf"             test_removeLeaf
+    , TestLabel "Remove One Child"        test_removeOneChild
+    , TestLabel "Remove Two Children"     test_removeTwoChildren
+    , TestLabel "Remove Not Found"        test_removeNotFound
+    , TestLabel "Rotate Left Empty"       test_rotateLeftEmpty
+    , TestLabel "Rotate Left Basic"       test_rotateLeftBasic
+    , TestLabel "Rotate Left Order"       test_rotateLeftPreservesOrder
     ]
 
 
