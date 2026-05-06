@@ -89,26 +89,63 @@ test_lookupRightSubtree = TestCase $ assertEqual
 -- CYCLE 4: Display Entries
 
 
--- RED: display empty tree returns empty string
 test_displayEmpty :: Test
 test_displayEmpty = TestCase $ assertEqual
     "Display empty tree returns empty string"
     ""
     (displayEntries (Empty :: BST Int String))
 
--- RED: display single node
 test_displaySingleNode :: Test
 test_displaySingleNode = TestCase $ assertEqual
     "Display single node"
     "5 \"Reuben\"\n"
     (displayEntries (Node 5 "Reuben" Empty Empty))
 
--- RED: display shows entries in key order
 test_displayInOrder :: Test
 test_displayInOrder = TestCase $ assertEqual
     "Display shows entries in key order"
     "3 \"Dorcan\"\n5 \"Reuben\"\n7 \"Jonah\"\n"
     (displayEntries (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
+
+
+
+-- CYCLE 5: Remove
+
+
+-- RED: remove from empty tree returns empty tree
+test_removeEmpty :: Test
+test_removeEmpty = TestCase $ assertEqual
+    "Remove from empty tree returns empty tree"
+    (Empty :: BST Int String)
+    (remove 5 Empty)
+
+-- RED: remove leaf node
+test_removeLeaf :: Test
+test_removeLeaf = TestCase $ assertEqual
+    "Remove leaf node"
+    (Node 5 "Reuben" Empty Empty)
+    (remove 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty))
+
+-- RED: remove node with one child
+test_removeOneChild :: Test
+test_removeOneChild = TestCase $ assertEqual
+    "Remove node with one right child"
+    (Node 5 "Reuben" (Node 4 "Jonah" Empty Empty) Empty)
+    (remove 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty (Node 4 "Jonah" Empty Empty)) Empty))
+
+-- RED: remove node with two children
+test_removeTwoChildren :: Test
+test_removeTwoChildren = TestCase $ assertEqual
+    "Remove node with two children"
+    (Node 5 "Reuben" (Node 4 "Jonah" Empty Empty) Empty)
+    (remove 3 (Node 5 "Reuben" (Node 3 "Dorcan" Empty (Node 4 "Jonah" Empty Empty)) Empty))
+
+-- RED: remove key that does not exist
+test_removeNotFound :: Test
+test_removeNotFound = TestCase $ assertEqual
+    "Remove key not in tree leaves tree unchanged"
+    (Node 5 "Reuben" Empty Empty)
+    (remove 99 (Node 5 "Reuben" Empty Empty))
 
 
 
@@ -130,6 +167,11 @@ allTests = TestList
     , TestLabel "Display Empty"         test_displayEmpty
     , TestLabel "Display Single Node"   test_displaySingleNode
     , TestLabel "Display In Order"      test_displayInOrder
+    , TestLabel "Remove Empty"          test_removeEmpty
+    , TestLabel "Remove Leaf"           test_removeLeaf
+    , TestLabel "Remove One Child"      test_removeOneChild
+    , TestLabel "Remove Two Children"   test_removeTwoChildren
+    , TestLabel "Remove Not Found"      test_removeNotFound
     ]
 
 
