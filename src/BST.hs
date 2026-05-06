@@ -73,3 +73,14 @@ rotateLeft Empty = Empty
 rotateLeft (Node bKey bVal alpha (Node aKey aVal beta gamma)) =
     Node aKey aVal (Node bKey bVal alpha beta) gamma
 rotateLeft (Node k v left Empty) = Node k v left Empty
+
+
+-- Rotate right operation from Week 15 lecture
+-- Mirror image of rotateLeft
+-- Only applies when root has a left child
+-- If no left child exists then tree is returned unchanged
+rotateRight :: BST k v -> BST k v
+rotateRight Empty = Empty
+rotateRight (Node bKey bVal (Node aKey aVal alpha beta) gamma) =
+    Node aKey aVal alpha (Node bKey bVal beta gamma)
+rotateRight (Node k v Empty right) = Node k v Empty right
