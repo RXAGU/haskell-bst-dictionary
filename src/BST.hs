@@ -64,10 +64,12 @@ findMin (Node k v Empty _) = (k, v)
 findMin (Node _ _ left _)  = findMin left
 findMin Empty = error "findMin called on empty tree"
 
--- Rotate left operation
 
+-- Rotate left operation from 
+-- Only applies when root has a right child
+-- If no right child exists then tree is returned unchanged
 rotateLeft :: BST k v -> BST k v
 rotateLeft Empty = Empty
 rotateLeft (Node bKey bVal alpha (Node aKey aVal beta gamma)) =
     Node aKey aVal (Node bKey bVal alpha beta) gamma
-rotateLeft tree = tree
+rotateLeft (Node k v left Empty) = Node k v left Empty
