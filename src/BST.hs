@@ -91,6 +91,7 @@ rotateRight (Node k v Empty right) = Node k v Empty right
 -- Returns count of all entries where predicate returns True
 countIf :: (k -> v -> Bool) -> BST k v -> Int
 countIf _ Empty = 0
-countIf predicate (Node k v left right)
-    | predicate k v = 1 + countIf predicate left + countIf predicate right
-    | otherwise     = countIf predicate left + countIf predicate right
+countIf predicate (Node k v left right) =
+    (if predicate k v then 1 else 0)
+    + countIf predicate left
+    + countIf predicate right
