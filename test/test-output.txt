@@ -1,1 +1,1 @@
-Cases: 13  Tried: 13  Errors: 0  Failures: 0
+Cases: 18  Tried: 18  Errors: 0  Failures: 0

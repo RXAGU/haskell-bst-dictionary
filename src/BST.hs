@@ -37,3 +37,29 @@ displayWorker (Node k v left right) =
     displayWorker left ++
     show k ++ " " ++ show v ++ "\n" ++
     displayWorker right
+
+
+-- Remove a key from the BST, Three cases from Week 13 lab:
+--Node not found - return tree unchanged
+--Node has one or no children - replace with child
+--Node has two children - replace with minimum of right subtree
+remove :: Ord k => k -> BST k v -> BST k v
+remove _ Empty = Empty
+remove key (Node k v left right)
+    | key < k   = Node k v (remove key left) right
+    | key > k   = Node k v left (remove key right)
+    | otherwise = removeNode left right
+
+-- Helper: remove a node given its left and right subtrees
+removeNode :: Ord k => BST k v -> BST k v -> BST k v
+removeNode Empty right = right
+removeNode left Empty  = left
+removeNode left right  =
+    let (minKey, minVal) = findMin right
+    in Node minKey minVal left (remove minKey right)
+
+-- Helper: find the minimum key/value in a BST
+findMin :: BST k v -> (k, v)
+findMin (Node k v Empty _) = (k, v)
+findMin (Node _ _ left _)  = findMin left
+findMin Empty = error "findMin called on empty tree"
