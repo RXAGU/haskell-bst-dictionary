@@ -17,3 +17,12 @@ test-suite bst-tests
                     , assignment2advandedfeature
                     , HUnit
     default-language: Haskell2010
+
+test-suite dictionary-tests
+    type:             exitcode-stdio-1.0
+    main-is:          DictionaryTest.hs
+    hs-source-dirs:   test
+    build-depends:    base >= 4.14
+                    , assignment2advandedfeature
+                    , QuickCheck
+    default-language: Haskell2010
