@@ -24,6 +24,7 @@ test_emptyTree = TestCase $ assertEqual
 
 -- CYCLE 2: Insert
 
+
 test_insertIntoEmpty :: Test
 test_insertIntoEmpty = TestCase $ assertEqual
     "Insert into empty tree"
@@ -169,27 +170,67 @@ test_rotateLeftPreservesOrder = TestCase $ assertEqual
 -- CYCLE 7: Rotate Right
 
 
--- RED: rotate right on empty tree returns empty tree
 test_rotateRightEmpty :: Test
 test_rotateRightEmpty = TestCase $ assertEqual
     "Rotate right on empty tree returns empty"
     (Empty :: BST Int String)
     (rotateRight Empty)
 
--- RED: rotate right moves left child to root
--- From Week 15 lecture A/B/alpha/beta/gamma template
 test_rotateRightBasic :: Test
 test_rotateRightBasic = TestCase $ assertEqual
     "Rotate right moves left child to root"
     (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty))
     (rotateRight (Node 7 "Jonah" (Node 5 "Reuben" Empty Empty) Empty))
 
--- RED: rotate right preserves BST ordering
 test_rotateRightPreservesOrder :: Test
 test_rotateRightPreservesOrder = TestCase $ assertEqual
     "Rotate right preserves BST ordering"
     (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) (Node 7 "Jonah" Empty Empty))
     (rotateRight (Node 7 "Jonah" (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty) Empty))
+
+
+
+-- CYCLE 8: CountIf
+
+
+-- RED: countIf on empty tree returns 0
+test_countIfEmpty :: Test
+test_countIfEmpty = TestCase $ assertEqual
+    "countIf on empty tree returns 0"
+    0
+    (countIf (\k v -> k > 0) (Empty :: BST Int String))
+
+-- RED: countIf counts all matching entries
+test_countIfAll :: Test
+test_countIfAll = TestCase $ assertEqual
+    "countIf counts all entries when all match"
+    3
+    (countIf (\k v -> k > 0)
+        (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
+
+-- RED: countIf counts no entries when none match
+test_countIfNone :: Test
+test_countIfNone = TestCase $ assertEqual
+    "countIf returns 0 when no entries match"
+    0
+    (countIf (\k v -> k > 10)
+        (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
+
+-- RED: countIf counts some matching entries
+test_countIfSome :: Test
+test_countIfSome = TestCase $ assertEqual
+    "countIf counts only matching entries"
+    2
+    (countIf (\k v -> k > 4)
+        (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
+
+-- RED: countIf can use value in predicate
+test_countIfValue :: Test
+test_countIfValue = TestCase $ assertEqual
+    "countIf can filter by value"
+    1
+    (countIf (\k v -> v == "Reuben")
+        (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
 
 
 
@@ -222,6 +263,11 @@ allTests = TestList
     , TestLabel "Rotate Right Empty"      test_rotateRightEmpty
     , TestLabel "Rotate Right Basic"      test_rotateRightBasic
     , TestLabel "Rotate Right Order"      test_rotateRightPreservesOrder
+    , TestLabel "CountIf Empty"           test_countIfEmpty
+    , TestLabel "CountIf All"             test_countIfAll
+    , TestLabel "CountIf None"            test_countIfNone
+    , TestLabel "CountIf Some"            test_countIfSome
+    , TestLabel "CountIf Value"           test_countIfValue
     ]
 
 
