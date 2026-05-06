@@ -26,7 +26,7 @@ lookupBST key (Node k v left right)
     | otherwise = Just v
 
 
--- Display all entries in key order (in-order traversal)
+-- Display all entries in key order in traversal
 -- Returns a String instead of printing to console and uses worker pattern from Week 12 traversals lab
 displayEntries :: (Show k, Show v) => BST k v -> String
 displayEntries = displayWorker
@@ -40,9 +40,9 @@ displayWorker (Node k v left right) =
 
 
 -- Remove a key from the BST, Three cases from Week 13 lab:
---Node not found - return tree unchanged
---Node has one or no children - replace with child
---Node has two children - replace with minimum of right subtree
+--Node not found  return tree unchanged
+--Node has one or no children replace with child
+--Node has two children replace with minimum of right subtree
 remove :: Ord k => k -> BST k v -> BST k v
 remove _ Empty = Empty
 remove key (Node k v left right)
@@ -50,7 +50,7 @@ remove key (Node k v left right)
     | key > k   = Node k v left (remove key right)
     | otherwise = removeNode left right
 
--- Helper: remove a node given its left and right subtrees
+-- Helper remove a node given its left and right subtrees
 removeNode :: Ord k => BST k v -> BST k v -> BST k v
 removeNode Empty right = right
 removeNode left Empty  = left
@@ -58,7 +58,7 @@ removeNode left right  =
     let (minKey, minVal) = findMin right
     in Node minKey minVal left (remove minKey right)
 
--- Helper: find the minimum key/value in a BST
+-- Helper find the minimum key/value in a BST
 findMin :: BST k v -> (k, v)
 findMin (Node k v Empty _) = (k, v)
 findMin (Node _ _ left _)  = findMin left
@@ -84,3 +84,13 @@ rotateRight Empty = Empty
 rotateRight (Node bKey bVal (Node aKey aVal alpha beta) gamma) =
     Node aKey aVal alpha (Node bKey bVal beta gamma)
 rotateRight (Node k v Empty right) = Node k v Empty right
+
+
+-- Higher order function that counts entries matching a predicate
+-- Takes a two parameter predicate 
+-- Returns count of all entries where predicate returns True
+countIf :: (k -> v -> Bool) -> BST k v -> Int
+countIf _ Empty = 0
+countIf predicate (Node k v left right)
+    | predicate k v = 1 + countIf predicate left + countIf predicate right
+    | otherwise     = countIf predicate left + countIf predicate right
