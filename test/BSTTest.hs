@@ -24,7 +24,6 @@ test_emptyTree = TestCase $ assertEqual
 
 -- CYCLE 2: Insert
 
-
 test_insertIntoEmpty :: Test
 test_insertIntoEmpty = TestCase $ assertEqual
     "Insert into empty tree"
@@ -147,14 +146,11 @@ test_removeNotFound = TestCase $ assertEqual
 -- CYCLE 6: Rotate Left
 
 
--- RED: rotate left on empty tree returns empty tree
 test_rotateLeftEmpty :: Test
 test_rotateLeftEmpty = TestCase $ assertEqual
     "Rotate left on empty tree returns empty"
     (Empty :: BST Int String)
     (rotateLeft Empty)
-
--- RED: rotate left moves right child to root from Week 15 lecture templates
 
 test_rotateLeftBasic :: Test
 test_rotateLeftBasic = TestCase $ assertEqual
@@ -162,12 +158,38 @@ test_rotateLeftBasic = TestCase $ assertEqual
     (Node 7 "Jonah" (Node 5 "Reuben" Empty Empty) Empty)
     (rotateLeft (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty)))
 
--- RED: rotate left preserves BST ordering
 test_rotateLeftPreservesOrder :: Test
 test_rotateLeftPreservesOrder = TestCase $ assertEqual
     "Rotate left preserves BST ordering"
     (Node 7 "Jonah" (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty) Empty)
     (rotateLeft (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) (Node 7 "Jonah" Empty Empty)))
+
+
+
+-- CYCLE 7: Rotate Right
+
+
+-- RED: rotate right on empty tree returns empty tree
+test_rotateRightEmpty :: Test
+test_rotateRightEmpty = TestCase $ assertEqual
+    "Rotate right on empty tree returns empty"
+    (Empty :: BST Int String)
+    (rotateRight Empty)
+
+-- RED: rotate right moves left child to root
+-- From Week 15 lecture A/B/alpha/beta/gamma template
+test_rotateRightBasic :: Test
+test_rotateRightBasic = TestCase $ assertEqual
+    "Rotate right moves left child to root"
+    (Node 5 "Reuben" Empty (Node 7 "Jonah" Empty Empty))
+    (rotateRight (Node 7 "Jonah" (Node 5 "Reuben" Empty Empty) Empty))
+
+-- RED: rotate right preserves BST ordering
+test_rotateRightPreservesOrder :: Test
+test_rotateRightPreservesOrder = TestCase $ assertEqual
+    "Rotate right preserves BST ordering"
+    (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) (Node 7 "Jonah" Empty Empty))
+    (rotateRight (Node 7 "Jonah" (Node 5 "Reuben" (Node 3 "Dorcan" Empty Empty) Empty) Empty))
 
 
 
@@ -197,6 +219,9 @@ allTests = TestList
     , TestLabel "Rotate Left Empty"       test_rotateLeftEmpty
     , TestLabel "Rotate Left Basic"       test_rotateLeftBasic
     , TestLabel "Rotate Left Order"       test_rotateLeftPreservesOrder
+    , TestLabel "Rotate Right Empty"      test_rotateRightEmpty
+    , TestLabel "Rotate Right Basic"      test_rotateRightBasic
+    , TestLabel "Rotate Right Order"      test_rotateRightPreservesOrder
     ]
 
 
