@@ -8,3 +8,6 @@
 +++ OK, passed 100 tests.
 +++ OK, passed 100 tests.
 +++ OK, passed 100 tests.
++++ OK, passed 100 tests.
++++ OK, passed 100 tests; 14 discarded.
++++ OK, passed 100 tests; 13 discarded.

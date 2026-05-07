@@ -2,8 +2,6 @@ import Test.QuickCheck
 import Test.QuickCheck.Test
 import Dictionary
 
--- Helper: runs a QuickCheck property and returns output as String
--- Based on the provided QuickCheckOutputText.hs example
 runQuickCheckForOutputText :: Testable prop => prop -> IO String
 runQuickCheckForOutputText prop = do
     testResult <- quickCheckResult prop
@@ -14,61 +12,78 @@ runQuickCheckForOutputText prop = do
 
 -- CYCLE 9: Basic Dictionary Properties
 
-
--- looking up a key after inserting it returns the value
 prop_insertLookup :: Int -> String -> Bool
 prop_insertLookup k v =
     lookupDict k (insert k v empty) == Just v
 
--- looking up a key that was not inserted returns Nothing
 prop_lookupEmpty :: Int -> Bool
 prop_lookupEmpty k =
     lookupDict k (empty :: Dictionary Int String) == Nothing
 
--- inserting same key twice keeps the latest value
 prop_insertOverwrite :: Int -> String -> String -> Bool
 prop_insertOverwrite k v1 v2 =
     lookupDict k (insert k v2 (insert k v1 empty)) == Just v2
 
--- removing a key means it can no longer be found
 prop_removeDelete :: Int -> String -> Bool
 prop_removeDelete k v =
     lookupDict k (remove k (insert k v empty)) == Nothing
 
--- countIf returns 0 for empty dictionary
 prop_countIfEmpty :: Bool
 prop_countIfEmpty =
     countIf (\k v -> True) (empty :: Dictionary Int String) == 0
 
 
 
--- CYCLE 10: displayDict and size Properties
+-- CYCLE 10: displayDict and sizeDict Properties
 
 
--- RED: display of empty dictionary returns empty string
 prop_displayEmpty :: Bool
 prop_displayEmpty =
     displayDict (empty :: Dictionary Int String) == ""
 
--- RED: after inserting one entry display is not empty
 prop_displayNonEmpty :: Int -> String -> Bool
 prop_displayNonEmpty k v =
     displayDict (insert k v empty) /= ""
 
--- RED: empty dictionary has size 0
 prop_sizeEmpty :: Bool
 prop_sizeEmpty =
     sizeDict (empty :: Dictionary Int String) == 0
 
--- RED: inserting one entry increases size by 1
 prop_sizeInsert :: Int -> String -> Bool
 prop_sizeInsert k v =
     sizeDict (insert k v empty) == 1
 
--- RED: inserting duplicate key does not increase size
 prop_sizeDuplicate :: Int -> String -> String -> Bool
 prop_sizeDuplicate k v1 v2 =
     sizeDict (insert k v2 (insert k v1 empty)) == 1
+
+
+
+-- CYCLE 11: Abstract remove Properties
+
+
+prop_removeSizeDecreases :: Int -> String -> Bool
+prop_removeSizeDecreases k v =
+    sizeDict (remove k (insert k v empty)) == 0
+
+prop_removeNonExistent :: Int -> String -> Int -> Property
+prop_removeNonExistent k v k2 =
+    k /= k2 ==>
+    sizeDict (remove k2 (insert k v empty)) == 1
+
+prop_removeIsolation :: Int -> Int -> String -> String -> Property
+prop_removeIsolation k1 k2 v1 v2 =
+    k1 /= k2 ==>
+    lookupDict k1 (remove k2 (insert k2 v2 (insert k1 v1 empty))) == Just v1
+
+-- RED: memberDict checks if a key exists in the dictionary
+prop_memberExists :: Int -> String -> Bool
+prop_memberExists k v =
+    memberDict k (insert k v empty) == True
+
+prop_memberEmpty :: Int -> Bool
+prop_memberEmpty k =
+    memberDict k (empty :: Dictionary Int String) == False
 
 
 
@@ -87,7 +102,13 @@ main = do
     out8  <- runQuickCheckForOutputText prop_sizeEmpty
     out9  <- runQuickCheckForOutputText prop_sizeInsert
     out10 <- runQuickCheckForOutputText prop_sizeDuplicate
+    out11 <- runQuickCheckForOutputText prop_removeSizeDecreases
+    out12 <- runQuickCheckForOutputText prop_removeNonExistent
+    out13 <- runQuickCheckForOutputText prop_removeIsolation
+    out14 <- runQuickCheckForOutputText prop_memberExists
+    out15 <- runQuickCheckForOutputText prop_memberEmpty
     let allOutput = concat [out1, out2, out3, out4, out5,
-                            out6, out7, out8, out9, out10]
+                            out6, out7, out8, out9, out10,
+                            out11, out12, out13, out14, out15]
     writeFile "test/test-output-dictionary.txt" allOutput
     putStrLn allOutput
