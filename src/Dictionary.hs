@@ -52,6 +52,6 @@ sizeDict :: Dictionary k v -> Int
 sizeDict (Dict t) = B.sizeTree t
 
 -- Check if a key exists in the dictionary
--- Delegates to BST.memberBST internally
-memberDict :: Ord k => k -> Dictionary k v -> Bool
-memberDict k (Dict t) = B.memberBST k t
+-- Implemented as a special case of lookupDict
+memberDict :: (Ord k, Eq v) => k -> Dictionary k v -> Bool
+memberDict k d = lookupDict k d /= Nothing
