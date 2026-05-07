@@ -193,14 +193,14 @@ test_rotateRightPreservesOrder = TestCase $ assertEqual
 -- CYCLE 8: CountIf
 
 
--- RED: countIf on empty tree returns 0
+
 test_countIfEmpty :: Test
 test_countIfEmpty = TestCase $ assertEqual
     "countIf on empty tree returns 0"
     0
     (countIf (\k v -> k > 0) (Empty :: BST Int String))
 
--- RED: countIf counts all matching entries
+
 test_countIfAll :: Test
 test_countIfAll = TestCase $ assertEqual
     "countIf counts all entries when all match"
@@ -208,7 +208,7 @@ test_countIfAll = TestCase $ assertEqual
     (countIf (\k v -> k > 0)
         (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
 
--- RED: countIf counts no entries when none match
+
 test_countIfNone :: Test
 test_countIfNone = TestCase $ assertEqual
     "countIf returns 0 when no entries match"
@@ -216,7 +216,7 @@ test_countIfNone = TestCase $ assertEqual
     (countIf (\k v -> k > 10)
         (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
 
--- RED: countIf counts some matching entries
+
 test_countIfSome :: Test
 test_countIfSome = TestCase $ assertEqual
     "countIf counts only matching entries"
@@ -224,7 +224,7 @@ test_countIfSome = TestCase $ assertEqual
     (countIf (\k v -> k > 4)
         (insert 7 "Jonah" (insert 3 "Dorcan" (insert 5 "Reuben" Empty))))
 
--- RED: countIf can use value in predicate
+
 test_countIfValue :: Test
 test_countIfValue = TestCase $ assertEqual
     "countIf can filter by value"
