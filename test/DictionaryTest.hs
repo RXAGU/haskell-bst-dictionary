@@ -90,22 +90,22 @@ prop_memberEmpty k =
 -- CYCLE 12: Abstract countIf Properties
 
 
--- RED: countIf with always-true predicate equals sizeDict
+
 prop_countIfAllEqualsSize :: Int -> String -> Bool
 prop_countIfAllEqualsSize k v =
     countIf (\_ _ -> True) (insert k v empty) == sizeDict (insert k v empty)
 
--- RED: countIf with always-false predicate returns 0
+
 prop_countIfNoneZero :: Int -> String -> Bool
 prop_countIfNoneZero k v =
     countIf (\_ _ -> False) (insert k v empty) == 0
 
--- RED: countIf counts only matching entries
+
 prop_countIfSpecific :: Int -> String -> Bool
 prop_countIfSpecific k v =
     countIf (\k2 _ -> k2 == k) (insert k v empty) == 1
 
--- RED: keysDict returns empty list for empty dictionary
+
 prop_keysDictEmpty :: Bool
 prop_keysDictEmpty =
     keysDict (empty :: Dictionary Int String) == []
