@@ -108,3 +108,9 @@ memberBST key (Node k _ left right)
     | key < k   = memberBST key left
     | key > k   = memberBST key right
     | otherwise = True
+
+-- Return all keys in the BST in order
+keysBST :: BST k v -> [k]
+keysBST Empty = []
+keysBST (Node k _ left right) =
+    keysBST left ++ [k] ++ keysBST right

@@ -8,6 +8,7 @@ module Dictionary
     , countIf
     , sizeDict
     , memberDict
+    , keysDict
     ) where
 
 import qualified BST as B
@@ -55,3 +56,7 @@ sizeDict (Dict t) = B.sizeTree t
 -- Implemented as a special case of lookupDict
 memberDict :: (Ord k, Eq v) => k -> Dictionary k v -> Bool
 memberDict k d = lookupDict k d /= Nothing
+
+-- Return all keys in the dictionary in order
+keysDict :: Dictionary k v -> [k]
+keysDict (Dict t) = B.keysBST t
