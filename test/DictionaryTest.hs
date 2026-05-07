@@ -12,6 +12,7 @@ runQuickCheckForOutputText prop = do
 
 -- CYCLE 9: Basic Dictionary Properties
 
+
 prop_insertLookup :: Int -> String -> Bool
 prop_insertLookup k v =
     lookupDict k (insert k v empty) == Just v
@@ -59,7 +60,7 @@ prop_sizeDuplicate k v1 v2 =
 
 
 
--- CYCLE 11: Abstract remove Properties
+-- CYCLE 11: Abstract remove and memberDict Properties
 
 
 prop_removeSizeDecreases :: Int -> String -> Bool
@@ -76,7 +77,6 @@ prop_removeIsolation k1 k2 v1 v2 =
     k1 /= k2 ==>
     lookupDict k1 (remove k2 (insert k2 v2 (insert k1 v1 empty))) == Just v1
 
--- RED: memberDict checks if a key exists in the dictionary
 prop_memberExists :: Int -> String -> Bool
 prop_memberExists k v =
     memberDict k (insert k v empty) == True
@@ -87,8 +87,32 @@ prop_memberEmpty k =
 
 
 
--- Main: run all properties and save output to file
+-- CYCLE 12: Abstract countIf Properties
 
+
+-- RED: countIf with always-true predicate equals sizeDict
+prop_countIfAllEqualsSize :: Int -> String -> Bool
+prop_countIfAllEqualsSize k v =
+    countIf (\_ _ -> True) (insert k v empty) == sizeDict (insert k v empty)
+
+-- RED: countIf with always-false predicate returns 0
+prop_countIfNoneZero :: Int -> String -> Bool
+prop_countIfNoneZero k v =
+    countIf (\_ _ -> False) (insert k v empty) == 0
+
+-- RED: countIf counts only matching entries
+prop_countIfSpecific :: Int -> String -> Bool
+prop_countIfSpecific k v =
+    countIf (\k2 _ -> k2 == k) (insert k v empty) == 1
+
+-- RED: keysDict returns empty list for empty dictionary
+prop_keysDictEmpty :: Bool
+prop_keysDictEmpty =
+    keysDict (empty :: Dictionary Int String) == []
+
+
+
+-- Main: run all properties and save output to file
 
 main :: IO ()
 main = do
@@ -107,8 +131,13 @@ main = do
     out13 <- runQuickCheckForOutputText prop_removeIsolation
     out14 <- runQuickCheckForOutputText prop_memberExists
     out15 <- runQuickCheckForOutputText prop_memberEmpty
-    let allOutput = concat [out1, out2, out3, out4, out5,
-                            out6, out7, out8, out9, out10,
-                            out11, out12, out13, out14, out15]
+    out16 <- runQuickCheckForOutputText prop_countIfAllEqualsSize
+    out17 <- runQuickCheckForOutputText prop_countIfNoneZero
+    out18 <- runQuickCheckForOutputText prop_countIfSpecific
+    out19 <- runQuickCheckForOutputText prop_keysDictEmpty
+    let allOutput = concat [out1,  out2,  out3,  out4,  out5,
+                        out6,  out7,  out8,  out9,  out10,
+                        out11, out12, out13, out14, out15,
+                        out16, out17, out18, out19]
     writeFile "test/test-output-dictionary.txt" allOutput
     putStrLn allOutput
