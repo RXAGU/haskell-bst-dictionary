@@ -109,8 +109,8 @@ memberBST key (Node k _ left right)
     | key > k   = memberBST key right
     | otherwise = True
 
--- Return all keys in the BST in order
+-- Return all keys in the BST in ascending order
+-- Uses in-order traversal same pattern as displayWorker
 keysBST :: BST k v -> [k]
 keysBST Empty = []
-keysBST (Node k _ left right) =
-    keysBST left ++ [k] ++ keysBST right
+keysBST (Node k _ left right) = keysBST left ++ [k] ++ keysBST right
