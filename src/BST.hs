@@ -97,6 +97,6 @@ countIf predicate (Node k v left right) =
     + countIf predicate right
 
 -- Count the number of entries in the BST
+-- Implemented as a special case of countIf
 sizeTree :: BST k v -> Int
-sizeTree Empty = 0
-sizeTree (Node _ _ left right) = 1 + sizeTree left + sizeTree right
+sizeTree = countIf (\_ _ -> True)
