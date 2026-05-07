@@ -7,6 +7,7 @@ module Dictionary
     , remove
     , countIf
     , sizeDict
+    , memberDict
     ) where
 
 import qualified BST as B
@@ -17,7 +18,6 @@ newtype Dictionary k v = Dict (B.BST k v)
     deriving (Show, Eq)
 
 -- Create an empty dictionary
--- Delegates to BST.Empty internally
 empty :: Dictionary k v
 empty = Dict B.Empty
 
@@ -28,7 +28,6 @@ insert k v (Dict t) = Dict (B.insert k v t)
 
 -- Lookup a key in the dictionary
 -- Delegates to BST.lookupBST internally
--- Returns Just value if found, Nothing if not found
 lookupDict :: Ord k => k -> Dictionary k v -> Maybe v
 lookupDict k (Dict t) = B.lookupBST k t
 
@@ -51,3 +50,8 @@ countIf p (Dict t) = B.countIf p t
 -- Delegates to BST.sizeTree internally
 sizeDict :: Dictionary k v -> Int
 sizeDict (Dict t) = B.sizeTree t
+
+-- Check if a key exists in the dictionary
+-- Delegates to BST.memberBST internally
+memberDict :: Ord k => k -> Dictionary k v -> Bool
+memberDict k (Dict t) = B.memberBST k t

@@ -100,3 +100,11 @@ countIf predicate (Node k v left right) =
 -- Implemented as a special case of countIf
 sizeTree :: BST k v -> Int
 sizeTree = countIf (\_ _ -> True)
+
+-- Check if a key exists in the BST
+memberBST :: Ord k => k -> BST k v -> Bool
+memberBST _ Empty = False
+memberBST key (Node k _ left right)
+    | key < k   = memberBST key left
+    | key > k   = memberBST key right
+    | otherwise = True
